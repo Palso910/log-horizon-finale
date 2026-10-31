@@ -15,6 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `Log Horizon — ${c.slogan}`, template: "%s | Log Horizon" },
     description: c.tagline,
     alternates: { canonical: "/" },
+    icons: {
+      icon: c.favicon || "/icons/icon-192.png",
+      shortcut: c.favicon || "/icons/icon-192.png",
+      apple: c.favicon || "/icons/icon-192.png",
+    },
     openGraph: { type: "website", siteName: "Log Horizon", locale: "fr_FR", title: `Log Horizon — ${c.slogan}`, description: c.tagline, url: SITE_URL },
     twitter: { card: "summary_large_image", title: "Log Horizon", description: c.tagline },
     appleWebApp: { capable: true, title: "Log Horizon", statusBarStyle: "black-translucent" },

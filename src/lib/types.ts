@@ -2,7 +2,7 @@ import defaults from "../../data/defaults.json";
 
 export type Img = { url: string; alt: string };
 export type Content = {
-  logo: string; slogan: string; tagline: string; vision: string; manifesto: string; cookiePolicy: string; theme: string;
+  logo: string; favicon: string; slogan: string; tagline: string; vision: string; manifesto: string; cookiePolicy: string; theme: string;
   customTheme: { bg: string; surface: string; a: string; b: string; accent: string };
   images: Record<string, Img>; social: Record<string, string>; legal: Record<string, string>; faq: { q: string; a: string }[];
 };

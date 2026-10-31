@@ -148,6 +148,7 @@ function ContentTab({ c, setC, save, say }: { c: Content; setC: (c: Content) => 
   return (
     <div className="max-w-3xl space-y-5">
       <ImageField l="Logo Log Horizon (nav, footer, admin)" value={c.logo} onChange={(v) => setC({ ...c, logo: v })} folder="brand" say={say} />
+      <ImageField l="Icône de l'onglet du navigateur (favicon)" value={c.favicon} onChange={(v) => setC({ ...c, favicon: v })} folder="brand" say={say} />
       {TEXT.map(([k, l, t]) => (<div key={k}><label className="label">{l}</label>{t === "area" ? <textarea rows={4} className="input" value={get(c, k)} onChange={(e) => setC(setIn(c, k, e.target.value))} /> : <input className="input" value={get(c, k)} onChange={(e) => setC(setIn(c, k, e.target.value))} />}</div>))}
       <div><label className="label">FAQ — une ligne par question : Question || Réponse</label><textarea rows={8} className="input" value={faq} onChange={(e) => setC({ ...c, faq: e.target.value.split("\n").filter((l) => l.includes("||")).map((l) => { const [q, ...a] = l.split("||"); return { q: q.trim(), a: a.join("||").trim() }; }) })} /></div>
       <Save onClick={save} />
@@ -214,6 +215,124 @@ function CookiesTab({ say }: { say: Say }) {
   );
 }
 
+type DashboardMonth = { key: string; label: string; contact: number; waitlist: number; accepted: number; essential: number };
+type DashboardSeriesKey = "contact" | "waitlist" | "accepted" | "essential";
+
+function MonthlyBars({ title, months, series }: { title: string; months: DashboardMonth[]; series: { key: DashboardSeriesKey; label: string; color: string }[] }) {
+  const maximum = Math.max(1, ...months.flatMap((month) => series.map((item) => month[item.key])));
+  return (
+    <section className="card rounded-2xl p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-white">{title}</h3><span className="text-xs text-neutral-500">6 derniers mois</span></div>
+      <div role="img" aria-label={`${title}, réparti par mois`} className="mt-5 grid grid-cols-6 gap-2">
+        {months.map((month) => (
+          <div key={month.key} className="min-w-0 text-center">
+            <div className="flex h-36 items-end justify-center gap-1" title={`${month.label} : ${series.map((item) => `${item.label} ${month[item.key]}`).join(", ")}`}>
+              {series.map((item) => {
+                const value = month[item.key];
+                return <span key={item.key} className={`w-full max-w-7 rounded-t-sm ${item.color}`} style={{ height: value ? `${Math.max(5, (value / maximum) * 100)}%` : "0%" }} />;
+              })}
+            </div>
+            <p className="mt-2 truncate text-[11px] text-neutral-500">{month.label}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+        {series.map((item) => <span key={item.key} className="inline-flex items-center gap-2 text-xs text-neutral-400"><span className={`h-2.5 w-2.5 rounded-sm ${item.color}`} />{item.label}</span>)}
+      </div>
+    </section>
+  );
+}
+
+type DashboardStats = {
+  messages: number; contacts: number; waitlist: number; consents: number; accepted: number; essential: number;
+  projects: number; trends: number; reviews: number; months: DashboardMonth[]; chartTruncated: boolean;
+};
+
+function DashboardTab() {
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const load = useCallback(async () => {
+    if (!sb) { setError("Supabase n'est pas configuré."); return; }
+    setBusy(true); setError("");
+    try {
+      const now = new Date();
+      const months: DashboardMonth[] = Array.from({ length: 6 }, (_, index) => {
+        const date = new Date(now.getFullYear(), now.getMonth() - 5 + index, 1);
+        return { key: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`, label: new Intl.DateTimeFormat("fr-FR", { month: "short" }).format(date).replace(".", ""), contact: 0, waitlist: 0, accepted: 0, essential: 0 };
+      });
+      const since = new Date(now.getFullYear(), now.getMonth() - 5, 1).toISOString();
+      const [messageTotal, contacts, waitlist, consentTotal, accepted, essential, projects, trends, reviews, messageHistory, consentHistory] = await Promise.all([
+        sb.from("messages").select("id", { count: "exact", head: true }),
+        sb.from("messages").select("id", { count: "exact", head: true }).eq("kind", "contact"),
+        sb.from("messages").select("id", { count: "exact", head: true }).eq("kind", "waitlist"),
+        sb.from("consents").select("id", { count: "exact", head: true }),
+        sb.from("consents").select("id", { count: "exact", head: true }).eq("choice", "all"),
+        sb.from("consents").select("id", { count: "exact", head: true }).eq("choice", "essential"),
+        sb.from("projects").select("id", { count: "exact", head: true }),
+        sb.from("trends").select("id", { count: "exact", head: true }).eq("published", true),
+        sb.from("reviews").select("id", { count: "exact", head: true }).eq("published", true),
+        sb.from("messages").select("kind,created_at", { count: "exact" }).gte("created_at", since).order("created_at", { ascending: false }).limit(10000),
+        sb.from("consents").select("choice,created_at", { count: "exact" }).gte("created_at", since).order("created_at", { ascending: false }).limit(10000),
+      ]);
+      const failed = [messageTotal, contacts, waitlist, consentTotal, accepted, essential, projects, trends, reviews, messageHistory, consentHistory].find((result) => result.error);
+      if (failed?.error) throw new Error(failed.error.message);
+      const byMonth = new Map(months.map((month) => [month.key, month]));
+      messageHistory.data?.forEach((row) => {
+        const month = byMonth.get(row.created_at.slice(0, 7));
+        if (month && row.kind === "contact") month.contact++;
+        else if (month && row.kind === "waitlist") month.waitlist++;
+      });
+      consentHistory.data?.forEach((row) => {
+        const month = byMonth.get(row.created_at.slice(0, 7));
+        if (month && row.choice === "all") month.accepted++;
+        else if (month && row.choice === "essential") month.essential++;
+      });
+      setStats({
+        messages: messageTotal.count || 0, contacts: contacts.count || 0, waitlist: waitlist.count || 0,
+        consents: consentTotal.count || 0, accepted: accepted.count || 0, essential: essential.count || 0,
+        projects: projects.count || 0, trends: trends.count || 0, reviews: reviews.count || 0, months,
+        chartTruncated: (messageHistory.count || 0) > (messageHistory.data?.length || 0) || (consentHistory.count || 0) > (consentHistory.data?.length || 0),
+      });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Chargement des statistiques impossible.");
+    } finally { setBusy(false); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  if (!stats && !error) return <div className="skeleton h-64 rounded-2xl" />;
+  if (error && !stats) return <div role="alert" className="rounded-2xl bg-red-500/10 p-4 text-red-300">{error} <button className="ml-2 underline" onClick={load}>Réessayer</button></div>;
+  const acceptance = stats!.consents ? Math.round((stats!.accepted / stats!.consents) * 100) : 0;
+  const cards = [
+    { label: "Messages reçus", value: stats!.messages, detail: `${stats!.contacts} contacts · ${stats!.waitlist} waitlist` },
+    { label: "Contacts", value: stats!.contacts, detail: "Demandes enregistrées" },
+    { label: "Waitlist", value: stats!.waitlist, detail: "Inscriptions enregistrées" },
+    { label: "Tout accepter", value: `${acceptance}%`, detail: `${stats!.accepted} choix sur ${stats!.consents}` },
+  ];
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-2xl font-bold text-white">Vue d’ensemble</h2><p className="mt-1 text-sm text-neutral-400">Données enregistrées dans Supabase, actualisées à la demande.</p></div>
+        <button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={load}>{busy ? "Actualisation…" : "Actualiser"}</button></div>
+      {error && <p role="alert" className="text-sm text-red-300">Actualisation impossible : {error}</p>}
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map((card) => <div key={card.label} className="card rounded-2xl p-5"><p className="label">{card.label}</p><p className="font-display text-3xl font-bold text-white">{card.value}</p><p className="mt-2 text-xs text-neutral-500">{card.detail}</p></div>)}
+      </div>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <MonthlyBars title="Demandes reçues" months={stats!.months} series={[{ key: "contact", label: "Contact", color: "bg-a" }, { key: "waitlist", label: "Waitlist", color: "bg-b" }]} />
+        <MonthlyBars title="Choix des cookies" months={stats!.months} series={[{ key: "accepted", label: "Tout accepter", color: "bg-accent" }, { key: "essential", label: "Essentiels uniquement", color: "bg-neutral-500" }]} />
+      </div>
+      <section className="card rounded-2xl p-5">
+        <h3 className="font-bold text-white">Contenu publié</h3>
+        <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+          {[{ label: "Projets", value: stats!.projects }, { label: "Tendances", value: stats!.trends }, { label: "Avis", value: stats!.reviews }].map((item) => <div key={item.label} className="rounded-xl bg-black/20 p-4"><p className="font-display text-2xl font-bold text-white">{item.value}</p><p className="mt-1 text-xs text-neutral-500">{item.label}</p></div>)}
+        </div>
+      </section>
+      <p className="text-xs text-neutral-500">Les graphiques couvrent les six derniers mois. Les visites de page ne sont pas enregistrées dans cette base; les compteurs portent sur les formulaires et consentements enregistrés.</p>
+      {stats!.chartTruncated && <p className="text-xs text-amber-300">Le graphique est limité aux 10 000 enregistrements les plus récents par catégorie.</p>}
+    </div>
+  );
+}
+
 function SecurityTab({ say }: { say: Say }) {
   const [cur, setCur] = useState(""), [n, setN] = useState(""), [cf, setCf] = useState("");
   const change = async () => {
@@ -234,11 +353,11 @@ function Shell({ children, toast }: { children: ReactNode; toast: string }) {
   return <div className="min-h-screen">{children}{toast && <div role="status" className="fixed bottom-5 left-1/2 z-[90] -translate-x-1/2 rounded-2xl border border-white/20 bg-surface px-5 py-3 text-sm font-semibold text-white shadow-2xl">{toast}</div>}</div>;
 }
 
-const TABS = ["Projets", "Tendances", "Avis", "Contenu", "Galerie", "Thème", "Messages", "Cookies", "Sécurité"];
+const TABS = ["Dashboard", "Projets", "Tendances", "Avis", "Contenu", "Galerie", "Thème", "Messages", "Cookies", "Sécurité"];
 
 export default function AdminApp() {
   const [state, setState] = useState<"loading" | "out" | "denied" | "in" | "nosb">("loading");
-  const [tab, setTab] = useState("Projets");
+  const [tab, setTab] = useState("Dashboard");
   const [toast, setToast] = useState("");
   const [c, setC] = useState<Content>(DEFAULTS.content);
   const [form, setForm] = useState({ email: "", password: "" });
@@ -290,6 +409,7 @@ export default function AdminApp() {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-6 py-10">
+        {tab === "Dashboard" && <DashboardTab />}
         {tab === "Projets" && <ListEditor table="projects" title="Projets" fields={PROJECT_F} label={(r) => r.name} say={say} blank={() => ({ id: "projet-" + Date.now(), name: "Nouveau projet", status: "En réflexion", tag: "", icon: "🚀", description: "", details: [], image_url: "", logo_url: "", site_url: "", button_label: "Visiter le site" })} />}
         {tab === "Tendances" && <ListEditor table="trends" title="Sections tendance" fields={TREND_F} label={(r) => r.title} say={say} blank={() => ({ id: crypto.randomUUID(), kicker: "Nouveau territoire", title: "Nouvelle tendance", body: "", image_url: "", cta_label: "En parler", cta_url: "#contact", published: true })} />}
         {tab === "Avis" && <ListEditor table="reviews" title="Avis" fields={REVIEW_F} label={(r: Review) => `${r.author} — ${"★".repeat(r.rating || 0)}`} say={say} blank={() => ({ id: crypto.randomUUID(), author: "", role: "", text: "", rating: 5, source_url: "", avatar_url: "", published: true })} extra={(reload) => <ReviewImport reload={reload} say={say} />} />}
