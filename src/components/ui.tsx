@@ -51,7 +51,7 @@ export function Counter({ to, suffix = "" }: { to: number | string; suffix?: str
 export function Logo({ src, size = 36 }: { src?: string; size?: number }) {
   return (
     <span style={{ width: size, height: size }} className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-a to-b font-display text-sm font-black text-on">
-      {src ? <img src={src} alt="Log Horizon" className="h-full w-full object-contain" /> : "LH"}
+      {src ? <Img src={src} alt="Log Horizon" sizes={`${size}px`} className="object-contain" /> : "LH"}
     </span>
   );
 }
