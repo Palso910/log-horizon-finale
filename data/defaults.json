@@ -1,0 +1,56 @@
+{
+  "content": {
+    "logo": "",
+    "slogan": "Chaque tendance est un territoire à conquérir.",
+    "tagline": "L'entreprise polyvalente qui évolue avec les tendances. Chaque projet d'aujourd'hui est une brique de l'architecture de demain.",
+    "vision": "Log Horizon est la destination finale d'un parcours entrepreneurial construit méthode par méthode. Polyvalente dans tous les secteurs, l'entreprise crée de nouvelles sections en fonction des tendances, en mobilisant plusieurs corps de métier. Les projets actuels ne sont pas des fins en soi : ce sont des bains d'entraînement où chaque euro gagné, chaque ligne de code écrite et chaque compétence commerciale acquise pose directement les fondations de Log Horizon.",
+    "manifesto": "Chaque euro gagné, chaque ligne de code, chaque client conquis : une brique de plus vers l'horizon.",
+    "cookiePolicy": "Log Horizon utilise des cookies et traceurs essentiels au fonctionnement du site (mémorisation de ton choix, sécurité). Avec ton accord uniquement, un outil de mesure d'audience respectueux de la vie privée nous aide à améliorer l'expérience. Tu peux changer ton choix à tout moment via « Gestion des cookies » en bas de page.",
+    "theme": "fusion",
+    "customTheme": { "bg": "#0A0A0A", "surface": "#171717", "a": "#F97316", "b": "#EF4444", "accent": "#F5C518" },
+    "images": {
+      "hero": { "url": "/images/img-07.webp", "alt": "" },
+      "vision": { "url": "/images/img-08.webp", "alt": "Un pion d'échecs qui se reflète en reine : la transformation" },
+      "strategy": { "url": "/images/img-04.webp", "alt": "Marches vers une cible : la méthode pas à pas" },
+      "manifesto": { "url": "/images/img-09.webp", "alt": "Un papillon qui projette l'ombre d'un aigle" },
+      "contact": { "url": "/images/img-05.webp", "alt": "Équipe réunie autour d'une table de travail" },
+      "reviews": { "url": "/images/img-06.webp", "alt": "Présentation devant une équipe" }
+    },
+    "social": { "instagram": "", "tiktok": "", "linkedin": "", "x": "", "youtube": "" },
+    "legal": {
+      "company": "Log Horizon",
+      "form": "Entreprise individuelle (à compléter)",
+      "siret": "",
+      "address": "",
+      "email": "",
+      "director": "",
+      "host": "Vercel Inc. — 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis — vercel.com"
+    },
+    "faq": [
+      { "q": "Qu'est-ce que Log Horizon ?", "a": "C'est mon entreprise finale : une structure polyvalente, présente dans tous les secteurs, qui crée de nouvelles sections au rythme des tendances du marché en mobilisant les corps de métier nécessaires." },
+      { "q": "Pourquoi des projets « tremplins » ?", "a": "Sneaker Wash 28, Silicon Harvest, Black Silk et Clout Lab sont des bains d'entraînement : chaque euro gagné, chaque ligne de code et chaque compétence commerciale posent les fondations de Log Horizon." },
+      { "q": "Où intervient Sneaker Wash 28 ?", "a": "Sur Chartres et Courville-sur-Eure : nettoyage, désinfection, rénovation et déjaunissement UV de sneakers, avec trois packs (Fresh, Deep Clean, Premium) et une offre Starter de lancement." },
+      { "q": "Peut-on collaborer ou rejoindre le mouvement ?", "a": "Oui. Écris-moi via le formulaire de contact, ou inscris-toi à la waitlist pour suivre les prochaines sections." },
+      { "q": "Que deviennent mes données ?", "a": "Elles servent uniquement à te répondre ou à te tenir informé, et tu peux les faire supprimer à tout moment. Détails dans la politique de confidentialité." }
+    ]
+  },
+  "projects": [
+    { "id": "sneaker", "position": 0, "name": "Sneaker Wash 28", "status": "En cours", "tag": "Services locaux · Cash-flow", "icon": "👟", "image_url": "/images/img-10.webp", "logo_url": "", "site_url": "", "button_label": "Visiter le site",
+      "description": "Nettoyage, désinfection, rénovation et déjaunissement UV de sneakers sur Chartres et Courville-sur-Eure. Le moteur de cash-flow immédiat et le laboratoire grandeur nature.",
+      "details": ["Pack Fresh — 15 €", "Pack Deep Clean — 25 €", "Pack Premium — 40 €", "Offre Starter : 3 premiers clients gratuits, puis 1 € à 9 €"] },
+    { "id": "silicon", "position": 1, "name": "Silicon Harvest", "status": "Standby", "tag": "Écologie · Tech", "icon": "♻️", "image_url": "/images/img-01.webp", "logo_url": "", "site_url": "", "button_label": "Visiter le site",
+      "description": "Récupération d'appareils électroniques obsolètes ou cassés par démarchage et porte-à-porte, démontage de précision et revente des composants clés (GPU, RAM, puces) et métaux précieux.",
+      "details": ["Valorisation matérielle intelligente", "Écoresponsable", "Sourcing terrain : porte-à-porte"] },
+    { "id": "black", "position": 2, "name": "Black Silk", "status": "En réflexion", "tag": "E-commerce · Arbitrage", "icon": "🛒", "image_url": "/images/img-02.webp", "logo_url": "", "site_url": "", "button_label": "Visiter le site",
+      "description": "Arbitrage commercial automatisé à forte marge : sourcing et importation de produits à forte valeur perçue auprès de grossistes en Chine, revente sur le marché européen.",
+      "details": ["Marges cibles : x3 à x5", "Financé par la trésorerie des premiers business", "Import → Europe"] },
+    { "id": "clout", "position": 3, "name": "Clout Lab", "status": "En réflexion", "tag": "SaaS · Créateurs de contenu", "icon": "🚀", "image_url": "/images/img-03.webp", "logo_url": "", "site_url": "", "button_label": "Visiter le site",
+      "description": "Application SaaS et plateforme de croissance pour créateurs de contenu et streamers (Twitch, TikTok, Kick). L'actif numérique hautement scalable du portefeuille.",
+      "details": ["Boost d'audience et de visibilité", "Outils pour streamers", "Scalabilité long terme"] }
+  ],
+  "trends": [
+    { "position": 0, "kicker": "Territoire 01", "title": "IA & automatisation", "body": "Des systèmes autonomes qui travaillent pendant que l'on construit. Section à activer.", "image_url": "/images/img-11.webp", "cta_label": "En parler", "cta_url": "#contact", "published": true },
+    { "position": 1, "kicker": "Territoire 02", "title": "Économie circulaire", "body": "Redonner de la valeur au matériel : réemploi, démontage, revente.", "image_url": "/images/img-12.webp", "cta_label": "En parler", "cta_url": "#contact", "published": true },
+    { "position": 2, "kicker": "Territoire 03", "title": "Économie des créateurs", "body": "Outils et croissance pour les streamers et créateurs de contenu.", "image_url": "/images/img-07.webp", "cta_label": "En parler", "cta_url": "#contact", "published": true }
+  ]
+}
