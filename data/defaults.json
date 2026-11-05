@@ -30,7 +30,7 @@
     "faq": [
       { "q": "Qu'est-ce que Log Horizon ?", "a": "C'est mon entreprise finale : une structure polyvalente, présente dans tous les secteurs, qui crée de nouvelles sections au rythme des tendances du marché en mobilisant les corps de métier nécessaires." },
       { "q": "Pourquoi des projets « tremplins » ?", "a": "Sneaker Wash 28, Silicon Harvest, Black Silk et Clout Lab sont des bains d'entraînement : chaque euro gagné, chaque ligne de code et chaque compétence commerciale posent les fondations de Log Horizon." },
-      { "q": "Où intervient Sneaker Wash 28 ?", "a": "Sur Chartres et Courville-sur-Eure : nettoyage, désinfection, rénovation et déjaunissement UV de sneakers, avec trois packs (Fresh, Deep Clean, Premium) et une offre Starter de lancement." },
+      { "q": "Où intervient Sneaker Wash 28 ?", "a": "Sur Chartres et Courville-sur-Eure : nettoyage, désinfection, rénovation et déjaunissement UV de sneakers, avec trois packs (Starter, Deep Clean, Duo) et une offre de lancement." },
       { "q": "Peut-on collaborer ou rejoindre le mouvement ?", "a": "Oui. Écris-moi via le formulaire de contact, ou inscris-toi à la waitlist pour suivre les prochaines sections." },
       { "q": "Que deviennent mes données ?", "a": "Elles servent uniquement à te répondre ou à te tenir informé, et tu peux les faire supprimer à tout moment. Détails dans la politique de confidentialité." }
     ]
@@ -38,7 +38,7 @@
   "projects": [
     { "id": "sneaker", "position": 0, "name": "Sneaker Wash 28", "status": "En cours", "tag": "Services locaux · Cash-flow", "icon": "👟", "image_url": "/images/img-10.webp", "logo_url": "", "site_url": "", "button_label": "Visiter le site",
       "description": "Nettoyage, désinfection, rénovation et déjaunissement UV de sneakers sur Chartres et Courville-sur-Eure. Le moteur de cash-flow immédiat et le laboratoire grandeur nature.",
-      "details": ["Pack Fresh — 15 €", "Pack Deep Clean — 25 €", "Pack Premium — 40 €", "Offre Starter : 3 premiers clients gratuits, puis 1 € à 9 €"] },
+      "details": ["Starter — 10 €", "Deep Clean — 18 €", "Duo — 28 €", "Offre de lancement : 9 premiers clients — 1 à 3 gratuits, puis 1 €, 3 €, 4 €, 6 €, 8 €, 9 €"] },
     { "id": "silicon", "position": 1, "name": "Silicon Harvest", "status": "Standby", "tag": "Écologie · Tech", "icon": "♻️", "image_url": "/images/img-01.webp", "logo_url": "", "site_url": "", "button_label": "Visiter le site",
       "description": "Récupération d'appareils électroniques obsolètes ou cassés par démarchage et porte-à-porte, démontage de précision et revente des composants clés (GPU, RAM, puces) et métaux précieux.",
       "details": ["Valorisation matérielle intelligente", "Écoresponsable", "Sourcing terrain : porte-à-porte"] },
